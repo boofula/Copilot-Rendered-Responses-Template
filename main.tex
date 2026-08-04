@@ -1,0 +1,226 @@
+\documentclass[10pt]{article}
+% ==================== BASIC FORMATTING ====================
+\setlength{\parindent}{0pt} % removes indents from paragraphs
+\setlength{\parskip}{3pt}   % adds small space between paragraphs
+% ==========================================================
+
+
+% ==================== PACKAGES ====================
+\usepackage{cancel} % allows striking out of text
+\usepackage{xfrac} % diagonal fraction
+\usepackage{float}
+\usepackage{amsfonts,amssymb,amsmath,latexsym,amsthm,mathrsfs,cases} % basic [mathabx] math symbols
+\usepackage{tikz}
+\usetikzlibrary{arrows,automata,positioning}
+\usepackage{graphicx}  % add graphics by \includegraphics
+\usepackage[margin=1in]{geometry}
+\usepackage{arydshln}
+\usepackage{etoolbox}
+\usepackage{color}
+\usepackage{listings} % to add python/MATLAB code
+\usepackage[final, nopatch=footnote]{microtype} % microtype
+\usepackage{enumerate}
+\usepackage[shortlabels]{enumitem}
+\usepackage{empheq} % To use left bracket and subequations at the same time
+\usepackage{titlesec}
+\usepackage{subcaption}
+\usepackage{caption}
+\usepackage{listings} % For creating listing environments/ code boxes
+\usepackage{xcolor} % Optional: for custom colors
+\usepackage{pdfpages} % connect a pdf to your latex document with this
+\usepackage[most]{tcolorbox} % Adds boxes into latex to emphasize different content
+\usepackage{graphicx}
+\usepackage{titlepic}
+% =========================================================
+
+
+
+% ==================== CODE BOXES SETUP ====================
+\lstset{
+    basicstyle=\footnotesize\ttfamily,
+    commentstyle=\color{green!60!black},
+    keywordstyle=\color{blue},
+    stringstyle=\color{purple},
+    breaklines=true,
+    captionpos=b, % Caption position at the bottom
+    % Add other desired styles
+}
+% =========================================================
+
+
+% ==================== TEXT BOXES SETUP ====================
+
+\newtcolorbox{myboxg}{
+  breakable,
+  colback=blue!5!white,
+  colframe=blue!75!black
+}
+% ==========================================================
+
+
+% ==================== TEXT BOXES SETUP ====================
+
+\newtcolorbox{myboxr}{
+  breakable,
+  colback=red!5!white,
+  colframe=red!75!black
+}
+% ==========================================================
+
+
+% ==================== HYPERLINK SETUP ====================
+\usepackage[hidelinks]{hyperref}  %% add box and hyperlinks to equation numbers
+\definecolor{darkblue}{rgb}{0.0,0.0,0.3}
+\hypersetup{colorlinks,breaklinks,
+            linkcolor=blue,urlcolor=blue,
+            anchorcolor=darkblue,citecolor=darkblue}
+% =========================================================
+
+
+% ==================== SECTION TITLES ====================
+\titleformat{\section}[block]
+  {\normalfont\large\bfseries}{Section \thesection:}{5pt}{}
+\titleformat{name=\section,numberless}[block]
+  {\normalfont\large\bfseries}{}{0pt}{}
+% ========================================================
+
+
+% ==================== HOMEWORK AND EXAM PRACTICE HEADERS ====================
+% Define a new counter for homework
+\newcounter{homework}
+\renewcommand{\thehomework}{\arabic{homework}}
+\newcommand{\homework}[1]{%
+  \refstepcounter{homework}%
+  \section*{Homework \thehomework: #1}%
+  \addcontentsline{toc}{section}{Homework \thehomework: #1}%
+} 
+% Define a new counter for Exam Practice
+\newcounter{exampractice} % Define counter
+\renewcommand{\theexampractice}{\arabic{exampractice}}
+\newcommand{\exampractice}[1]{%
+  \refstepcounter{exampractice}%
+  \section*{Exam Practice \theexampractice: #1}%
+  \addcontentsline{toc}{section}{Exam Practice \theexampractice: #1}%
+}
+% ============================================================================
+
+
+% ==================== THEOREM ENVIRONMENTS ====================
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{acknowledgement}[theorem]{Acknowledgement}
+\newtheorem{algorithm}[theorem]{Algorithm}
+\newtheorem{axiom}[theorem]{Axiom}
+\newtheorem{case}[theorem]{Case}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{conclusion}[theorem]{Conclusion}
+\newtheorem{condition}[theorem]{Condition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{criterion}[theorem]{Criterion}
+\newtheorem{notation}[theorem]{Notation}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{summary}[theorem]{Summary}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{result}{Result}[section]
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+\newtheorem{bfremark}[remark]{\bf Remark}
+\newtheorem{example}[remark]{Example}
+\newtheorem{question}{\bf Question}[section]
+\newtheorem{note}{Note}
+
+\newtheoremstyle{exercise-style}% name
+  {\topsep}% space above
+  {\topsep}% space below
+  {}% body font
+  {}% indent amount
+  {\itshape}% theorem head font
+  {}% punctuation after theorem head
+  {.5em}% space after theorem head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}.}% theorem head spec
+\theoremstyle{exercise-style}
+\newtheorem{exercise}{Exercise}[section]
+\newtheorem{PCexercise}[exercise]{PC-Exercise}
+% ==============================================================
+
+
+% ==================== NUMBERING ====================
+\numberwithin{equation}{section}
+\numberwithin{theorem}{section}
+\numberwithin{remark}{section}
+% ===================================================
+
+
+%%%%%%%% new syntax by Xiang Wan %%%%%%%%%
+\newcommand{\inner}[1]{{\left\langle #1 \right\rangle}}
+\newcommand{\norm}[1]{{\left\| #1 \right\|}}
+\newcommand{\B}[1]{{\bf #1}}
+\newcommand{\BB}[1]{{\mathbb #1}}
+\newcommand{\CAL}[1]{{\mathcal #1}}
+\newcommand{\inv}[1]{{#1^{-1}}}
+\newcommand{\BC}{\mathbb{C}}
+\newcommand{\BN}{\mathbb{N}}
+\newcommand{\BP}{\mathbb{P}}
+\newcommand{\BQ}{\mathbb{Q}}
+\newcommand{\BR}{\mathbb{R}}
+\newcommand{\BZ}{\mathbb{Z}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\lt}{<}
+\newcommand{\normm}[2]{\left \lVert #1 \right \rVert_{#2}}
+\newcommand{\HRule}[1]{\rule{\linewidth}{#1}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%% Do not change the lines above %%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+% ------------------------------------------------------------------------------
+\title{Copilot Rendered Responses}
+\author{Will Bales}
+\date{\today}
+
+\begin{document}
+
+% Inserting the PDF of the Homework Assignment
+% \includepdf[pages=-]{pdfs/HW01_grad-1.pdf}
+
+\maketitle
+
+\section{Responses}
+
+\subsection{Prompt}
+
+\begin{myboxr}
+    \begin{question}
+        
+    \end{question}
+\end{myboxr}
+
+\begin{myboxg}
+    \begin{result}
+         
+    \end{result}
+\end{myboxg}
+
+\subsection{Prompt}
+
+\begin{myboxr}
+    \begin{question}
+        
+    \end{question}
+\end{myboxr}
+
+\begin{myboxg}
+    \begin{result}
+         
+    \end{result}
+\end{myboxg}
+
+\end{document}
+
